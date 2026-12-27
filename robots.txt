@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thailand-hilux-export.vercel.app/sitemap.xml
