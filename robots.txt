@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://thailand-hilux-export.vercel.app/sitemap.xml
+Disallow: /admin.html
+Sitemap: https://www.motoraconnect.com/sitemap.xml
