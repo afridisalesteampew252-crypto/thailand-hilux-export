@@ -118,7 +118,8 @@ p{text-wrap:pretty}
   font-family:var(--font-display);font-weight:800;font-size:15px;
   letter-spacing:.06em;text-transform:uppercase;line-height:1.1;
 }
-.brand em{display:block;font-style:normal;color:var(--accent-text);font-size:11px;letter-spacing:.3em}
+.brand em{display:block;font-style:normal;color:var(--accent-text);font-size:10px;letter-spacing:.18em;white-space:nowrap}
+.brand-logo{width:48px;height:48px;flex:none;object-fit:cover;border-radius:50%;border:1px solid var(--line-strong);background:#000}
 .brand-mark{
   display:grid;place-items:center;width:40px;height:40px;flex:none;
   background:var(--accent);color:var(--accent-ink);

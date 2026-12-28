@@ -25,14 +25,14 @@ th{color:#c9a35c;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
 #gate{max-width:420px;margin:10vh auto;padding:28px;background:#101112;border:1px solid #333;border-top:4px solid #c9a35c}
 .muted{color:#999;font-size:13px}.hidden{display:none}.alert{background:#2a2110;border:1px solid #c9a35c;padding:12px;margin:10px 0}
 @media print{body{background:#fff;color:#000}.tabs,.stats,#gate,.btn{display:none!important}.panel{border:0;background:#fff}th,td{border-color:#ccc;color:#000}}
-</style><link rel="icon" type="image/jpeg" href="/logo.jpg"><link rel="apple-touch-icon" href="/logo.jpg"></head><body>
-<div id="gate"><img src="/logo.jpg" alt="Motoraconnect logo" width="72" height="72" style="border-radius:50%;display:block;margin-bottom:12px"><p class="eyebrow">Motoraconnect · Vehicles · Parts · Machinery · Services</p><h1>Admin ERP</h1>
+</style><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/logo.svg"></head><body>
+<div id="gate"><img src="/logo.svg" alt="Motoraconnect logo" width="72" height="72" style="border-radius:50%;display:block;margin-bottom:12px"><p class="eyebrow">Motoraconnect · Vehicles · Parts · Machinery · Services</p><h1>Admin ERP</h1>
 <p class="muted" id="gateMsg"></p><label>Password</label><input type="password" id="pw" autocomplete="current-password">
 <div id="confirmBox"><label>Confirm password (first time only)</label><input type="password" id="pw2"></div>
 <p><button class="btn" style="width:100%" onclick="login()">Open Dashboard</button></p>
 <p class="muted">Data is saved in this browser (localStorage). Cloud sync phase later.</p><p><a href="/">← Back to website</a></p></div>
 <div id="app" class="hidden"><div class="wrap">
-<div class="row"><img src="/logo.jpg" alt="Motoraconnect logo" width="48" height="48" style="border-radius:50%"><div><p class="eyebrow">Motoraconnect ERP</p><h1 style="margin:4px 0">Dashboard</h1></div>
+<div class="row"><img src="/logo.svg" alt="Motoraconnect logo" width="48" height="48" style="border-radius:50%"><div><p class="eyebrow">Motoraconnect ERP</p><h1 style="margin:4px 0">Dashboard</h1></div>
 <button class="btn btn2" onclick="exportAll()">Export CSV</button><button class="btn btn2" onclick="backup()">Backup JSON</button><button class="btn btn2" onclick="logout()">Lock</button></div>
 <div class="tabs" id="tabs"></div><div id="view"></div>
 <p class="muted">Phase 1: local browser ERP — vehicles, parts, machinery, inquiries, customers, invoices, shipments. Phase 2 (Supabase): cloud login + sync on all devices. <a href="/stock.html">Stock page</a> · <a href="/parts.html">Parts</a> · <a href="/machinery.html">Machinery</a> · <a href="/services.html">Services</a></p>
