@@ -1,125 +1,108 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin ERP — Thailand Hilux Export</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#090a0b">
+<title>Admin ERP — Motoraconnect</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#090a0b">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#090a0b;color:#f2efe9;font-family:Inter,sans-serif}
 a{color:#c9a35c}button,input,select,textarea{font:inherit}
 .btn{background:#c9a35c;color:#090a0b;border:0;padding:11px 16px;font-weight:700;cursor:pointer;border-radius:4px;min-height:44px}
-.btn2{background:#1a1c1e;color:#f2efe9;border:1px solid #333}
-.btn-danger{background:#7a1f1f;color:#fff}
+.btn2{background:#1a1c1e;color:#f2efe9;border:1px solid #333}.btn-danger{background:#7a1f1f;color:#fff;padding:8px 10px;min-height:36px}
+.btn-sm{padding:8px 10px;min-height:36px}
 input,select,textarea{background:#121315;color:#fff;border:1px solid #333;padding:11px;border-radius:4px;width:100%}
 label{font-size:13px;color:#aaa;display:block;margin:10px 0 4px}
-.wrap{max-width:1180px;margin:auto;padding:20px}
-h1,h2{font-family:Archivo;text-transform:uppercase;letter-spacing:.02em}
+.wrap{max-width:1180px;margin:auto;padding:20px}h1,h2{font-family:Archivo;text-transform:uppercase;letter-spacing:.02em}
 .eyebrow{color:#c9a35c;letter-spacing:.2em;font-size:12px;text-transform:uppercase}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
-.stat{background:#121315;border:1px solid #26282a;border-top:3px solid #c9a35c;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.stat{background:#121315;border:1px solid #26282a;border-top:3px solid #c9a35c;padding:16px;cursor:pointer}
 .stat b{font-size:32px;font-family:Archivo;display:block}.stat span{color:#aaa;font-size:13px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{background:#1a1c1e;color:#fff;border:1px solid #333;padding:11px 16px;cursor:pointer;min-height:44px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{background:#1a1c1e;color:#fff;border:1px solid #333;padding:11px 14px;cursor:pointer;min-height:44px;border-radius:4px}
 .tabs button.active{background:#c9a35c;color:#000;font-weight:700}
 .panel{background:#101112;border:1px solid #26282a;padding:18px;margin-bottom:18px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #26282a;vertical-align:top}
 th{color:#c9a35c;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
-.badge{display:inline-block;padding:3px 8px;background:#222;border:1px solid #444;border-radius:20px;font-size:12px}
+.badge{display:inline-block;padding:3px 8px;background:#222;border:1px solid #444;border-radius:20px;font-size:12px;white-space:nowrap}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid2{grid-template-columns:1fr}table{font-size:13px}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row .btn{flex:0}
 #gate{max-width:420px;margin:10vh auto;padding:28px;background:#101112;border:1px solid #333;border-top:4px solid #c9a35c}
-.muted{color:#999;font-size:13px}.hidden{display:none}
-</style></head><body>
-<div id="gate"><p class="eyebrow">Thailand Hilux Export</p><h1>Admin ERP</h1>
-<p class="muted" id="gateMsg"></p>
-<label>Password</label><input type="password" id="pw" autocomplete="current-password">
+.muted{color:#999;font-size:13px}.hidden{display:none}.alert{background:#2a2110;border:1px solid #c9a35c;padding:12px;margin:10px 0}
+@media print{body{background:#fff;color:#000}.tabs,.stats,#gate,.btn{display:none!important}.panel{border:0;background:#fff}th,td{border-color:#ccc;color:#000}}
+</style><link rel="icon" type="image/jpeg" href="/logo.jpg"><link rel="apple-touch-icon" href="/logo.jpg"></head><body>
+<div id="gate"><img src="/logo.jpg" alt="Motoraconnect logo" width="72" height="72" style="border-radius:50%;display:block;margin-bottom:12px"><p class="eyebrow">Motoraconnect · Vehicles · Parts · Machinery · Services</p><h1>Admin ERP</h1>
+<p class="muted" id="gateMsg"></p><label>Password</label><input type="password" id="pw" autocomplete="current-password">
 <div id="confirmBox"><label>Confirm password (first time only)</label><input type="password" id="pw2"></div>
 <p><button class="btn" style="width:100%" onclick="login()">Open Dashboard</button></p>
-<p class="muted">Data is saved in this browser (localStorage). Supabase cloud phase later — then data will sync on all devices.</p>
-<p><a href="/">← Back to website</a></p></div>
-
+<p class="muted">Data is saved in this browser (localStorage). Cloud sync phase later.</p><p><a href="/">← Back to website</a></p></div>
 <div id="app" class="hidden"><div class="wrap">
-<div class="row"><div><p class="eyebrow">Thailand Hilux Export</p><h1 style="margin:4px 0">Admin ERP</h1></div>
-<button class="btn btn2" onclick="exportAll()">Export CSV</button>
-<button class="btn btn2" onclick="logout()">Lock</button></div>
-<div class="stats" id="stats"></div>
-<div class="tabs">
-<button data-tab="vehicles" class="active" onclick="tab('vehicles',this)">Vehicles</button>
-<button data-tab="inquiries" onclick="tab('inquiries',this)">Inquiries</button>
-<button data-tab="customers" onclick="tab('customers',this)">Customers</button>
-<button data-tab="deals" onclick="tab('deals',this)">Deposit / Shipping</button>
-</div>
-
-<section id="tab-vehicles" class="panel"><h2>Vehicles</h2>
-<div class="row"><input id="vSearch" placeholder="Search code / model..." oninput="renderVehicles()">
-<select id="vFilter" onchange="renderVehicles()"><option value="">All status</option><option>Available</option><option>Reserved</option><option>Sold</option><option>Shipped</option></select>
-<button class="btn" onclick="editVehicle()">+ Add Vehicle</button></div>
-<div id="vForm"></div><div style="overflow:auto"><table><thead><tr><th>Code</th><th>Vehicle</th><th>Type</th><th>Status</th><th>Price note</th><th>Actions</th></tr></thead><tbody id="vBody"></tbody></table></div></section>
-
-<section id="tab-inquiries" class="panel hidden"><h2>Inquiries</h2>
-<div class="grid2"><div><label>Customer name</label><input id="iName"><label>WhatsApp / phone</label><input id="iPhone"><label>Country</label><input id="iCountry" placeholder="Kenya"></div>
-<div><label>Vehicle code</label><input id="iCode" placeholder="TH-001"><label>Status</label><select id="iStatus"><option>New</option><option>Replied</option><option>Negotiating</option><option>Deposit pending</option><option>Won</option><option>Lost</option></select><label>Note</label><textarea id="iNote" rows="2"></textarea></div></div>
-<p><button class="btn" onclick="addInquiry()">Add Inquiry</button></p>
-<div style="overflow:auto"><table><thead><tr><th>Date</th><th>Customer</th><th>Vehicle</th><th>Status</th><th>Note</th><th></th></tr></thead><tbody id="iBody"></tbody></table></div></section>
-
-<section id="tab-customers" class="panel hidden"><h2>Customers</h2>
-<div class="grid2"><div><label>Name</label><input id="cName"><label>WhatsApp</label><input id="cPhone"></div>
-<div><label>Country / Port</label><input id="cCountry"><label>Note</label><input id="cNote"></div></div>
-<p><button class="btn" onclick="addCustomer()">Add Customer</button></p>
-<div style="overflow:auto"><table><thead><tr><th>Name</th><th>WhatsApp</th><th>Country</th><th>Note</th><th></th></tr></thead><tbody id="cBody"></tbody></table></div></section>
-
-<section id="tab-deals" class="panel hidden"><h2>Deposit / Shipping</h2>
-<div class="grid2"><div><label>Vehicle code</label><input id="dCode"><label>Customer</label><input id="dCustomer"><label>Deposit amount</label><input id="dDeposit" placeholder="USD 1,000"></div>
-<div><label>Deposit status</label><select id="dDepStatus"><option>Not paid</option><option>Partial</option><option>Paid</option><option>Full paid</option></select>
-<label>Shipping status</label><select id="dShip"><option>Not booked</option><option>Booked</option><option>Loaded</option><option>On vessel</option><option>Arrived</option><option>Delivered</option></select>
-<label>Destination port</label><input id="dPort" placeholder="Mombasa"></div></div>
-<p><button class="btn" onclick="addDeal()">Add Deal</button></p>
-<div style="overflow:auto"><table><thead><tr><th>Vehicle</th><th>Customer</th><th>Deposit</th><th>Shipping</th><th>Port</th><th></th></tr></thead><tbody id="dBody"></tbody></table></div></section>
-
-<p class="muted">Phase 1: local browser ERP. Phase 2 (Supabase): cloud login, synced vehicles/inquiries/customers, photos upload, staff roles. <a href="/stock.html">View stock page</a></p>
+<div class="row"><img src="/logo.jpg" alt="Motoraconnect logo" width="48" height="48" style="border-radius:50%"><div><p class="eyebrow">Motoraconnect ERP</p><h1 style="margin:4px 0">Dashboard</h1></div>
+<button class="btn btn2" onclick="exportAll()">Export CSV</button><button class="btn btn2" onclick="backup()">Backup JSON</button><button class="btn btn2" onclick="logout()">Lock</button></div>
+<div class="tabs" id="tabs"></div><div id="view"></div>
+<p class="muted">Phase 1: local browser ERP — vehicles, parts, machinery, inquiries, customers, invoices, shipments. Phase 2 (Supabase): cloud login + sync on all devices. <a href="/stock.html">Stock page</a> · <a href="/parts.html">Parts</a> · <a href="/machinery.html">Machinery</a> · <a href="/services.html">Services</a></p>
 </div></div>
 <script>
 const SEED=[{"code": "TH-001", "title": "2023 Toyota Hilux Revo Double Cab Rocco", "year": 2023, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-002", "title": "2022 Toyota Hilux Revo Double Cab High", "year": 2022, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-003", "title": "2021 Toyota Hilux Revo Double Cab Prerunner Mid", "year": 2021, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-004", "title": "2020 Toyota Hilux Revo Double Cab Rocco", "year": 2020, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-005", "title": "2023 Toyota Hilux Revo Double Cab Prerunner Entry", "year": 2023, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-006", "title": "2023 Toyota Fortuner Legender", "year": 2023, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-007", "title": "2022 Toyota Fortuner Sigma 4", "year": 2022, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-008", "title": "2021 Toyota Fortuner Sigma 4", "year": 2021, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-009", "title": "2020 Toyota Fortuner Sigma 4", "year": 2020, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-010", "title": "2021 Toyota Fortuner 2.4 V", "year": 2021, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 2WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-011", "title": "2023 Isuzu D-Max V-Cross Double Cab", "year": 2023, "specs": "3.0 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-012", "title": "2022 Isuzu D-Max V-Cross Double Cab", "year": 2022, "specs": "3.0 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-013", "title": "2021 Isuzu D-Max Hi-Lander Double Cab", "year": 2021, "specs": "1.9 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-014", "title": "2020 Isuzu D-Max V-Cross Double Cab", "year": 2020, "specs": "3.0 Diesel \u00b7 Manual \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-015", "title": "2023 Isuzu D-Max Hi-Lander Double Cab", "year": 2023, "specs": "1.9 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-016", "title": "2023 Ford Ranger Wildtrak Double Cab", "year": 2023, "specs": "2.0 Bi-Turbo Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-017", "title": "2022 Ford Ranger Wildtrak Double Cab", "year": 2022, "specs": "2.0 Bi-Turbo Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-018", "title": "2021 Ford Ranger XLT Double Cab Hi-Rider", "year": 2021, "specs": "2.2 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-019", "title": "2020 Ford Ranger Wildtrak Double Cab", "year": 2020, "specs": "2.0 Bi-Turbo Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-020", "title": "2021 Ford Ranger XLT Double Cab", "year": 2021, "specs": "2.2 Diesel \u00b7 Manual \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-021", "title": "2023 Mitsubishi Triton Double Cab GT Premium", "year": 2023, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-022", "title": "2022 Mitsubishi Triton Double Cab GLS", "year": 2022, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-023", "title": "2021 Mitsubishi Triton Double Cab Plus", "year": 2021, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-024", "title": "2020 Mitsubishi Triton Double Cab GLS", "year": 2020, "specs": "2.4 Diesel \u00b7 Manual \u00b7 4WD \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "TH-025", "title": "2022 Mitsubishi Triton Double Cab Plus", "year": 2022, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD", "type": "Stock", "status": "Available"}, {"code": "AUC-001", "title": "2023 Toyota Hilux Revo Double Cab 2.8 High 4WD", "year": 2023, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-002", "title": "2022 Toyota Hilux Revo Double Cab 2.8 High 4WD", "year": 2022, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-003", "title": "2021 Toyota Hilux Revo Double Cab 2.8 G 4WD", "year": 2021, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-004", "title": "2022 Toyota Hilux Revo Double Cab 2.4 Prerunner Rocco", "year": 2022, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-005", "title": "2021 Toyota Hilux Revo Double Cab 2.4 Prerunner Mid", "year": 2021, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-006", "title": "2023 Toyota Fortuner 2.8 Legender 4WD", "year": 2023, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-007", "title": "2022 Toyota Fortuner 2.8 Sigma 4 4WD", "year": 2022, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-008", "title": "2021 Toyota Fortuner 2.8 Legender Sigma 4", "year": 2021, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-009", "title": "2020 Toyota Fortuner 2.8 Legender 4WD", "year": 2020, "specs": "2.8 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-010", "title": "2021 Toyota Fortuner 2.4 V 2WD", "year": 2021, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 2WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-011", "title": "2024 Isuzu D-Max V-Cross 3.0 M Double Cab 4WD", "year": 2024, "specs": "3.0 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-012", "title": "2022 Isuzu D-Max V-Cross 3.0 M Double Cab 4WD", "year": 2022, "specs": "3.0 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-013", "title": "2021 Isuzu D-Max V-Cross 3.0 Double Cab 4WD", "year": 2021, "specs": "3.0 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-014", "title": "2021 Isuzu D-Max Hi-Lander 1.9 M Double Cab", "year": 2021, "specs": "1.9 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-015", "title": "2023 Isuzu D-Max Hi-Lander 1.9 Z Double Cab", "year": 2023, "specs": "1.9 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-016", "title": "2023 Ford Ranger Wildtrak 2.0 Bi-Turbo Double Cab 4WD", "year": 2023, "specs": "2.0 Bi-Turbo Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-017", "title": "2022 Ford Ranger Wildtrak 2.0 Bi-Turbo Double Cab", "year": 2022, "specs": "2.0 Bi-Turbo Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-018", "title": "2021 Ford Ranger Wildtrak 2.0 Double Cab 4WD", "year": 2021, "specs": "2.0 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-019", "title": "2020 Ford Ranger Wildtrak 2.0 Hi-Rider Double Cab", "year": 2020, "specs": "2.0 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-020", "title": "2021 Ford Ranger XLT 2.2 Hi-Rider Double Cab", "year": 2021, "specs": "2.2 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-021", "title": "2023 Mitsubishi Triton Double Cab GT Premium 4WD", "year": 2023, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-022", "title": "2022 Mitsubishi Triton Double Cab Athlete 4WD", "year": 2022, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-023", "title": "2021 Mitsubishi Triton Double Cab GT Premium", "year": 2021, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 4WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-024", "title": "2021 Mitsubishi Triton Double Cab 2.5 GLX", "year": 2021, "specs": "2.5 Diesel \u00b7 Manual \u00b7 2WD \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}, {"code": "AUC-025", "title": "2022 Mitsubishi Triton Double Cab Plus GLS", "year": 2022, "specs": "2.4 Diesel \u00b7 Automatic \u00b7 2WD High \u00b7 RHD \u00b7 Auction grade &amp; mileage on request", "type": "Auction", "status": "Available"}];
-const K={pw:'the_admin_pw',v:'the_vehicles',i:'the_inquiries',c:'the_customers',d:'the_deals',s:'the_session'};
-const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}};
+const K={pw:'the_admin_pw',s:'the_session'};
+const MODS={
+ dashboard:{label:'Dashboard'},
+ vehicles:{label:'Vehicles',key:'the_vehicles',seed:()=>SEED.map(x=>({...x,price:'FOB on request'})),fields:[['code','Code'],['title','Vehicle'],['year','Year'],['specs','Specs'],['type','Type',['Stock','Auction','Owned']],['status','Status',['Available','Reserved','Sold','Shipped']],['price','Price note']],cols:['code','title','type','status','price']},
+ parts:{label:'Parts',key:'mc_parts',fields:[['code','Code'],['name','Part name'],['category','Category',['Engine','Suspension','Body','Electrical','Tyres & Wheels','Accessories','Other']],['fitment','Fitment (model/year)'],['qty','Qty'],['status','Status',['Available','Reserved','Sold','Shipped']],['price','Price note']],cols:['code','name','category','fitment','qty','status','price']},
+ machinery:{label:'Machinery',key:'mc_machinery',fields:[['code','Code'],['name','Machine name'],['type','Type',['Excavator','Loader','Tractor','Forklift','Generator','Truck','Other']],['year','Year'],['specs','Specs / hours'],['status','Status',['Available','Reserved','Sold','Shipped']],['price','Price note']],cols:['code','name','type','year','status','price']},
+ inquiries:{label:'Inquiries',key:'the_inquiries',fields:[['date','Date'],['name','Customer name'],['phone','WhatsApp / phone'],['country','Country'],['item','Item code / model'],['status','Status',['New','Replied','Negotiating','Deposit pending','Won','Lost']],['note','Note']],cols:['date','name','country','item','status','note']},
+ customers:{label:'Customers',key:'the_customers',fields:[['name','Name'],['phone','WhatsApp'],['country','Country / Port'],['note','Note']],cols:['name','phone','country','note']},
+ invoices:{label:'Invoices',key:'mc_invoices',fields:[['no','Invoice no'],['date','Date'],['customer','Customer'],['item','Item code'],['amount','Amount'],['currency','Currency',['USD','THB','JPY','PKR']],['paid','Paid so far'],['status','Status',['Draft','Sent','Partial','Paid','Cancelled']]],cols:['no','date','customer','item','amount','currency','paid','status']},
+ shipments:{label:'Shipments',key:'mc_shipments',fields:[['item','Item code'],['customer','Customer'],['port','Destination port'],['vessel','Vessel / booking'],['bl','B/L no'],['etd','ETD'],['eta','ETA'],['status','Status',['Not booked','Booked','Loaded','On vessel','Arrived','Delivered']]],cols:['item','customer','port','vessel','etd','eta','status']}
+};
+const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let vehicles=load(K.v,null); if(!vehicles){vehicles=SEED.map(x=>({...x,price:'FOB on request'}));save(K.v,vehicles)}
-let inquiries=load(K.i,[]),customers=load(K.c,[]),deals=load(K.d,[]);
+let DB={};
+Object.entries(MODS).forEach(([m,c])=>{if(c.key){DB[m]=load(c.key,null);if(!DB[m]){DB[m]=c.seed?c.seed():[];save(c.key,DB[m])}}});
+// migrate old deals -> invoices + shipments (once, only if new modules empty)
+(function(){const deals=load('the_deals',[]);if(deals.length&&!DB.invoices.length&&!DB.shipments.length){
+ DB.invoices=deals.map((d,i)=>({no:'INV-'+(1001+i),date:'',customer:d.customer||'',item:d.code||'',amount:d.deposit||'',currency:'USD',paid:d.depStatus||'',status:d.depStatus==='Full paid'?'Paid':(d.depStatus==='Partial'?'Partial':'Sent')}));
+ DB.shipments=deals.map(d=>({item:d.code||'',customer:d.customer||'',port:d.port||'',vessel:'',bl:'',etd:'',eta:'',status:d.ship||'Not booked'}));
+ save(MODS.invoices.key,DB.invoices);save(MODS.shipments.key,DB.shipments);}})();
+// old inquiries used code -> item
+DB.inquiries.forEach(x=>{if(!x.item&&x.code)x.item=x.code});
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function gateInit(){const has=localStorage.getItem(K.pw);document.getElementById('gateMsg').textContent=has?'Enter your password to open the dashboard.':'First time: set your admin password. Remember it — it is saved only in this browser.';document.getElementById('confirmBox').style.display=has?'none':'block';if(sessionStorage.getItem(K.s)==='1'&&has)show()}
+let cur='dashboard',editing=-1,query='',filter='';
+function gateInit(){const has=localStorage.getItem(K.pw);document.getElementById('gateMsg').textContent=has?'Enter your password to open the dashboard.':'First time: set your admin password. Remember it — saved only in this browser.';document.getElementById('confirmBox').style.display=has?'none':'block';if(sessionStorage.getItem(K.s)==='1'&&has)show()}
 async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function login(){const pw=document.getElementById('pw').value;if(pw.length<4)return alert('Password at least 4 characters');const h=await hash(pw);const saved=localStorage.getItem(K.pw);
-if(!saved){if(pw!==document.getElementById('pw2').value)return alert('Passwords do not match');localStorage.setItem(K.pw,h)}
-else if(h!==saved)return alert('Wrong password');
-sessionStorage.setItem(K.s,'1');show()}
+ if(!saved){if(pw!==document.getElementById('pw2').value)return alert('Passwords do not match');localStorage.setItem(K.pw,h)}
+ else if(h!==saved)return alert('Wrong password');sessionStorage.setItem(K.s,'1');show()}
 function logout(){sessionStorage.removeItem(K.s);location.reload()}
-function show(){document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');renderAll()}
-function tab(name,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['vehicles','inquiries','customers','deals'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==name))}
-function renderStats(){const av=vehicles.filter(v=>v.status==='Available').length,sold=vehicles.filter(v=>v.status==='Sold'||v.status==='Shipped').length;
-document.getElementById('stats').innerHTML=[[vehicles.length,'Total vehicles'],[av,'Available'],[sold,'Sold / Shipped'],[inquiries.length,'Inquiries'],[customers.length,'Customers'],[deals.length,'Deals']].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
-function renderVehicles(){const q=(document.getElementById('vSearch').value||'').toLowerCase(),f=document.getElementById('vFilter').value;
-document.getElementById('vBody').innerHTML=vehicles.filter(v=>(!f||v.status===f)&&(!q||(v.code+' '+v.title).toLowerCase().includes(q))).map(v=>`<tr><td><b>${esc(v.code)}</b></td><td>${esc(v.title)}<br><span class="muted">${esc(v.specs||'')}</span></td><td><span class="badge">${esc(v.type)}</span></td><td><span class="badge">${esc(v.status)}</span></td><td>${esc(v.price||'FOB on request')}</td><td><button class="btn btn2" onclick="editVehicle('${esc(v.code)}')">Edit</button> <button class="btn btn-danger" onclick="delVehicle('${esc(v.code)}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">No vehicles</td></tr>';renderStats()}
-let editing=null;
-function editVehicle(code){editing=code||null;const v=vehicles.find(x=>x.code===code)||{code:'',title:'',year:'',specs:'',type:'Stock',status:'Available',price:'FOB on request'};
-document.getElementById('vForm').innerHTML=`<div class="panel" style="background:#151719"><h3>${code?'Edit':'Add'} Vehicle</h3><div class="grid2"><div><label>Code</label><input id="fCode" value="${esc(v.code)}" ${code?'readonly':''}><label>Title</label><input id="fTitle" value="${esc(v.title)}" placeholder="2023 Toyota Hilux Revo..."><label>Specs</label><input id="fSpecs" value="${esc(v.specs||'')}"></div><div><label>Type</label><select id="fType"><option ${v.type==='Stock'?'selected':''}>Stock</option><option ${v.type==='Auction'?'selected':''}>Auction</option></select><label>Status</label><select id="fStatus">${['Available','Reserved','Sold','Shipped'].map(s=>`<option ${v.status===s?'selected':''}>${s}</option>`).join('')}</select><label>Price note (internal)</label><input id="fPrice" value="${esc(v.price||'FOB on request')}"></div></div><p class="row"><button class="btn" onclick="saveVehicle()">Save Vehicle</button><button class="btn btn2" onclick="document.getElementById('vForm').innerHTML=''">Cancel</button></p></div>`;window.scrollTo(0,300)}
-function saveVehicle(){const code=document.getElementById('fCode').value.trim().toUpperCase(),title=document.getElementById('fTitle').value.trim();if(!code||!title)return alert('Code and title required');
-const data={code,title,specs:document.getElementById('fSpecs').value,type:document.getElementById('fType').value,status:document.getElementById('fStatus').value,price:document.getElementById('fPrice').value,year:(title.match(/^\d{4}/)||[''])[0]};
-if(editing){vehicles=vehicles.map(v=>v.code===editing?{...v,...data}:v)}else{if(vehicles.some(v=>v.code===code))return alert('Code already exists');vehicles.unshift(data)}
-save(K.v,vehicles);document.getElementById('vForm').innerHTML='';renderVehicles()}
-function delVehicle(code){if(!confirm('Delete '+code+'?'))return;vehicles=vehicles.filter(v=>v.code!==code);save(K.v,vehicles);renderVehicles()}
-function addInquiry(){const name=document.getElementById('iName').value.trim();if(!name)return alert('Customer name required');
-inquiries.unshift({date:new Date().toISOString().slice(0,10),name,phone:document.getElementById('iPhone').value,country:document.getElementById('iCountry').value,code:document.getElementById('iCode').value.toUpperCase(),status:document.getElementById('iStatus').value,note:document.getElementById('iNote').value});
-save(K.i,inquiries);renderInquiries();renderStats()}
-function renderInquiries(){document.getElementById('iBody').innerHTML=inquiries.map((x,i)=>`<tr><td>${esc(x.date)}</td><td><b>${esc(x.name)}</b><br><span class="muted">${esc(x.phone)} ${esc(x.country)}</span></td><td>${esc(x.code)}</td><td><span class="badge">${esc(x.status)}</span></td><td>${esc(x.note)}</td><td><button class="btn btn-danger" onclick="delRow('i',${i})">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">No inquiries yet — WhatsApp inquiries yahan add karo.</td></tr>'}
-function addCustomer(){const name=document.getElementById('cName').value.trim();if(!name)return alert('Name required');
-customers.unshift({name,phone:document.getElementById('cPhone').value,country:document.getElementById('cCountry').value,note:document.getElementById('cNote').value});save(K.c,customers);renderCustomers();renderStats()}
-function renderCustomers(){document.getElementById('cBody').innerHTML=customers.map((x,i)=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.phone)}</td><td>${esc(x.country)}</td><td>${esc(x.note)}</td><td><button class="btn btn-danger" onclick="delRow('c',${i})">Delete</button></td></tr>`).join('')||'<tr><td colspan="5">No customers yet</td></tr>'}
-function addDeal(){const code=document.getElementById('dCode').value.trim().toUpperCase();if(!code)return alert('Vehicle code required');
-deals.unshift({code,customer:document.getElementById('dCustomer').value,deposit:document.getElementById('dDeposit').value,depStatus:document.getElementById('dDepStatus').value,ship:document.getElementById('dShip').value,port:document.getElementById('dPort').value});save(K.d,deals);renderDeals();renderStats()}
-function renderDeals(){document.getElementById('dBody').innerHTML=deals.map((x,i)=>`<tr><td><b>${esc(x.code)}</b></td><td>${esc(x.customer)}</td><td>${esc(x.deposit)}<br><span class="badge">${esc(x.depStatus)}</span></td><td><span class="badge">${esc(x.ship)}</span></td><td>${esc(x.port)}</td><td><button class="btn btn-danger" onclick="delRow('d',${i})">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">No deals yet</td></tr>'}
-function delRow(k,i){if(!confirm('Delete this row?'))return;if(k==='i'){inquiries.splice(i,1);save(K.i,inquiries);renderInquiries()}if(k==='c'){customers.splice(i,1);save(K.c,customers);renderCustomers()}if(k==='d'){deals.splice(i,1);save(K.d,deals);renderDeals()}renderStats()}
+function show(){document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');render()}
+function go(m){cur=m;editing=-1;query='';filter='';render()}
+function render(){document.getElementById('tabs').innerHTML=Object.entries(MODS).map(([m,c])=>`<button class="${m===cur?'active':''}" onclick="go('${m}')">${c.label}${DB[m]?' ('+DB[m].length+')':''}</button>`).join('');
+ document.getElementById('view').innerHTML=cur==='dashboard'?dashHTML():modHTML(cur)}
+function dashHTML(){const av=m=>DB[m].filter(x=>x.status==='Available').length;
+ const cards=[['vehicles',DB.vehicles.length,'Vehicles · '+av('vehicles')+' available'],['parts',DB.parts.length,'Parts · '+av('parts')+' available'],['machinery',DB.machinery.length,'Machinery · '+av('machinery')+' available'],['inquiries',DB.inquiries.filter(x=>x.status==='New').length,'New inquiries'],['customers',DB.customers.length,'Customers'],['invoices',DB.invoices.filter(x=>x.status!=='Paid'&&x.status!=='Cancelled').length,'Open invoices'],['shipments',DB.shipments.filter(x=>x.status!=='Delivered').length,'Active shipments']];
+ const recent=DB.inquiries.slice(-5).reverse();
+ return `<div class="stats">${cards.map(c=>`<div class="stat" onclick="go('${c[0]}')"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div>
+ <section class="panel"><h2>Latest inquiries</h2>${recent.length?`<table><thead><tr><th>Date</th><th>Customer</th><th>Country</th><th>Item</th><th>Status</th></tr></thead><tbody>${recent.map(x=>`<tr><td>${esc(x.date)}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.country)}</td><td>${esc(x.item)}</td><td><span class="badge">${esc(x.status)}</span></td></tr>`).join('')}</tbody></table>`:'<p class="muted">No inquiries yet — WhatsApp inquiries yahan add karo (Inquiries tab).</p>'}</section>
+ <section class="panel"><h2>Quick add</h2><div class="row">${['vehicles','parts','machinery','inquiries','customers','invoices','shipments'].map(m=>`<button class="btn btn2" onclick="go('${m}');editRow(-1)">+ ${MODS[m].label.replace(/s$/,'')}</button>`).join('')}</div></section>`}
+function modHTML(m){const c=MODS[m];const statuses=[...new Set(DB[m].map(x=>x.status).filter(Boolean))];
+ let rows=DB[m].map((x,i)=>[x,i]).filter(([x])=>(!filter||x.status===filter)&&(!query||JSON.stringify(x).toLowerCase().includes(query)));
+ const head=c.cols.map(f=>`<th>${c.fields.find(y=>y[0]===f)[1]}</th>`).join('');
+ const body=rows.map(([x,i])=>`<tr>${c.cols.map(f=>`<td>${f==='status'?`<span class="badge">${esc(x[f])}</span>`:esc(x[f])}</td>`).join('')}<td style="white-space:nowrap"><button class="btn btn2 btn-sm" onclick="editRow(${i})">Edit</button> <button class="btn btn-danger" onclick="delRow(${i})">Delete</button></td></tr>`).join('');
+ return `<section class="panel"><h2>${c.label}</h2><div class="row"><input placeholder="Search..." value="${esc(query)}" oninput="query=this.value.toLowerCase();renderListOnly('${m}')">
+ <select onchange="filter=this.value;render()"><option value="">All status</option>${statuses.map(s=>`<option ${s===filter?'selected':''}>${esc(s)}</option>`).join('')}</select>
+ <button class="btn" onclick="editRow(-1)">+ Add</button></div><div id="form"></div>
+ <div style="overflow:auto"><table><thead><tr>${head}<th>Actions</th></tr></thead><tbody>${body||`<tr><td colspan="${c.cols.length+1}" class="muted">No records yet. + Add se pehla record banao.</td></tr>`}</tbody></table></div></section>`}
+function renderListOnly(m){const v=document.getElementById('view');const inp=v.querySelector('input');const pos=inp.selectionStart;render();const n=document.getElementById('view').querySelector('input');n.focus();n.setSelectionRange(pos,pos)}
+function editRow(i){editing=i;const c=MODS[cur];const x=i>=0?DB[cur][i]:{};
+ if(cur==='inquiries'&&i<0)x.date=new Date().toISOString().slice(0,10);
+ if(cur==='invoices'&&i<0){x.no='INV-'+(1001+DB.invoices.length);x.date=new Date().toISOString().slice(0,10)}
+ document.getElementById('form').innerHTML=`<div class="alert"><h2>${i>=0?'Edit':'Add'} ${c.label.replace(/s$/,'')}</h2><div class="grid2">${c.fields.map(f=>`<div><label>${f[1]}</label>${f[2]?`<select id="f_${f[0]}">${f[2].map(o=>`<option ${x[f[0]]===o?'selected':''}>${o}</option>`).join('')}</select>`:`<input id="f_${f[0]}" value="${esc(x[f[0]])}">`}</div>`).join('')}</div>
+ <p class="row"><button class="btn" onclick="saveRow()">Save</button><button class="btn btn2" onclick="render()">Cancel</button></p></div>`;
+ document.getElementById('form').scrollIntoView({behavior:'smooth'})}
+function saveRow(){const c=MODS[cur];const x={};c.fields.forEach(f=>x[f[0]]=document.getElementById('f_'+f[0]).value.trim());
+ const req=c.fields[0][0]==='date'?'name':c.fields[0][0];if(!x[req]&&!x[c.fields[1][0]])return alert('Pehla field lazmi hai');
+ if(editing>=0)DB[cur][editing]={...DB[cur][editing],...x};else DB[cur].push(x);
+ save(c.key,DB[cur]);editing=-1;render()}
+function delRow(i){if(!confirm('Delete this record?'))return;DB[cur].splice(i,1);save(MODS[cur].key,DB[cur]);render()}
 function csv(rows){return rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n')}
-function exportAll(){let out='VEHICLES\n'+csv([['Code','Title','Type','Status','Price note','Specs'],...vehicles.map(v=>[v.code,v.title,v.type,v.status,v.price,v.specs])]);
-out+='\n\nINQUIRIES\n'+csv([['Date','Name','Phone','Country','Vehicle','Status','Note'],...inquiries.map(x=>[x.date,x.name,x.phone,x.country,x.code,x.status,x.note])]);
-out+='\n\nCUSTOMERS\n'+csv([['Name','Phone','Country','Note'],...customers.map(x=>[x.name,x.phone,x.country,x.note])]);
-out+='\n\nDEALS\n'+csv([['Vehicle','Customer','Deposit','Deposit status','Shipping','Port'],...deals.map(x=>[x.code,x.customer,x.deposit,x.depStatus,x.ship,x.port])]);
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/csv'}));a.download='thailand-hilux-erp.csv';a.click()}
-function renderAll(){renderVehicles();renderInquiries();renderCustomers();renderDeals()}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function exportAll(){let out='';Object.entries(MODS).forEach(([m,c])=>{if(!c.key)return;out+=c.label.toUpperCase()+'\n'+csv([c.fields.map(f=>f[1]),...DB[m].map(x=>c.fields.map(f=>x[f[0]]))])+'\n\n'});
+ download('motoraconnect-erp.csv',out,'text/csv')}
+function backup(){download('motoraconnect-erp-backup.json',JSON.stringify(DB,null,2),'application/json')}
 gateInit();
 </script></body></html>
